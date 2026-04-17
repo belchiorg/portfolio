@@ -103,7 +103,7 @@ export default function SystemsMap() {
             <motion.div
               key={layer.id}
               variants={itemVariants}
-              className="group flex gap-6 p-5 rounded-lg border transition-colors duration-200 cursor-default"
+              className="group flex gap-4 sm:gap-6 p-4 sm:p-5 rounded-lg border transition-colors duration-200 cursor-default"
               style={{
                 borderColor: "var(--border)",
                 background: "var(--bg-card)",

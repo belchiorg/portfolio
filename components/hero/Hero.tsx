@@ -24,13 +24,20 @@ export default function Hero() {
       className="relative min-h-screen flex items-center overflow-hidden"
       style={{ background: "var(--bg-primary)" }}
     >
-      {/* Three.js — right half only */}
+      {/* Three.js — right half only, hidden on mobile */}
       <div className="absolute inset-0 z-0">
         <div
           className="absolute inset-0 z-10"
           style={{
             background:
-              "linear-gradient(to right, var(--bg-primary) 35%, transparent 65%)",
+              "linear-gradient(to right, var(--bg-primary) 60%, transparent 85%)",
+            pointerEvents: "none",
+          }}
+        />
+        <div
+          className="absolute inset-0 z-10 sm:hidden"
+          style={{
+            background: "var(--bg-primary)",
             pointerEvents: "none",
           }}
         />
@@ -46,7 +53,7 @@ export default function Hero() {
       </div>
 
       {/* Content */}
-      <div className="relative z-20 w-full max-w-6xl mx-auto px-8 sm:px-12 lg:px-16">
+      <div className="relative z-20 w-full max-w-6xl mx-auto px-6 sm:px-12 lg:px-16">
         <div className="max-w-2xl">
           <motion.div
             initial="hidden"
@@ -69,7 +76,7 @@ export default function Hero() {
             <motion.h1
               custom={1}
               variants={fadeUp}
-              className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight"
+              className="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight"
               style={{ color: "var(--text-primary)", lineHeight: 1.05 }}
             >
               Guilherme
