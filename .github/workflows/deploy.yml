@@ -1,0 +1,46 @@
+name: Build & Deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/belchiorg/portfolio:sha-${{ github.sha }}
+            ghcr.io/belchiorg/portfolio:latest
+
+      - uses: actions/checkout@v4
+        with:
+          repository: belchiorg/belchiorg-gitops
+          token: ${{ secrets.GITOPS_TOKEN }}
+          path: gitops
+
+      - name: Update image tag in gitops repo
+        run: |
+          sed -i "s|ghcr.io/belchiorg/portfolio:.*|ghcr.io/belchiorg/portfolio:sha-${{ github.sha }}|" \
+            gitops/apps/portfolio/deployment.yaml
+          cd gitops
+          git config user.email "ci@github.com"
+          git config user.name "GitHub Actions"
+          git diff --quiet && echo "No changes" && exit 0
+          git commit -am "chore: deploy portfolio sha-${{ github.sha }}"
+          git push
